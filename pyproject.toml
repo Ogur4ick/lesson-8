@@ -1,0 +1,15 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+norecursedirs = ["звездочка", ".git", ".venv", "venv", "mutants", "__pycache__"]
+addopts = "-q --strict-markers"
+markers = [
+    "unit: быстрые модульные тесты без БД",
+    "integration: интеграционные тесты с PostgreSQL",
+]
+
+[tool.mutmut]
+source_paths = ["app/service.py"]
+also_copy = ["app"]
+pytest_add_cli_args = ["-m", "not integration"]
+pytest_add_cli_args_test_selection = ["tests"]
